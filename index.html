@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidência #01 // Dispositivo Investigado</title>
+  <style>
+    :root {
+      --bezel: #080a0f;
+      --edge: #282d3a;
+      --wallpaper: linear-gradient(165deg, #6d3cf7 0%, #5828e6 55%, #3f15bd 100%);
+      --glass: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.78);
+      --dark-bg: #111521;
+      --dark-card: #1a2032;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1c202e 0%, #090b10 75%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+    }
+
+    .top-bar-info {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ev-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .device {
+      width: 100%;
+      max-width: 392px;
+      background: var(--bezel);
+      border: 2px solid var(--edge);
+      border-radius: 44px;
+      padding: 11px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 0 5px #10131b;
+    }
+
+    .screen {
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--wallpaper);
+      min-height: 705px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px 8px 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .island {
+      width: 92px;
+      height: 22px;
+      background: #06070a;
+      border-radius: 999px;
+    }
+
+    .bat {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+    }
+
+    .content {
+      flex: 1;
+      padding: 8px 18px 12px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .weather {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .grid-apps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 10px;
+    }
+
+    .app-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease;
+    }
+
+    .app-btn:hover { transform: translateY(-2px) scale(1.03); }
+
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    .label { font-size: 0.72rem; text-align: center; line-height: 1.15; }
+
+    .c-green { background: linear-gradient(145deg, #4ade80, #16a34a); }
+    .c-blue { background: linear-gradient(145deg, #60a5fa, #2563eb); }
+    .c-indigo { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
+    .c-sky { background: linear-gradient(145deg, #7dd3fc, #0284c7); }
+    .c-pink { background: linear-gradient(145deg, #e879f9, #a21caf); }
+    .c-dark { background: linear-gradient(145deg, #272b38, #11131a); }
+    .c-slate { background: linear-gradient(145deg, #64748b, #334155); }
+    .c-amber { background: linear-gradient(145deg, #fbbf24, #d97706); }
+    .c-orange { background: linear-gradient(145deg, #fb923c, #ea580c); }
+
+    .app-view {
+      flex: 1;
+      background: var(--dark-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 585px;
+      overflow-y: auto;
+    }
+
+    .app-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .app-head h2 { margin: 0; font-size: 0.98rem; }
+
+    .back {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .item {
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .item.clickable { cursor: pointer; }
+    .item.clickable:hover { border-color: rgba(255, 255, 255, 0.25); }
+
+    .meta {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bubble {
+      max-width: 84%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      line-height: 1.38;
+    }
+
+    .bubble.in { align-self: flex-start; background: #252c40; }
+    .bubble.out { align-self: flex-end; background: #5b21b6; }
+    .bubble small { display: block; font-size: 0.65rem; opacity: 0.7; margin-top: 3px; text-align: right; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-box {
+      height: 100px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: filter 0.3s ease;
+    }
+
+    .photo-box.blur { filter: blur(7px); }
+
+    .calc-display {
+      background: #090c14;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: right;
+      font-size: 1.4rem;
+      font-weight: 700;
+      min-height: 52px;
+      word-break: break-all;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .c-key {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 12px 0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .c-key:hover { background: #262e47; }
+
+    .dock {
+      padding: 6px 0 10px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .pill {
+      width: 120px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar-info">
+    <span class="ev-badge">Evidência #01 // Dispositivo Extraído</span>
+    <button class="reset-btn" onclick="resetProgress()">Reiniciar progresso</button>
+  </div>
+
+  <div class="device">
+    <div class="screen">
+      <div class="status">
+        <span>12:55</span>
+        <div class="island"></div>
+        <div>••• 4G <span class="bat">48%</span></div>
+      </div>
+
+      <div class="content" id="content"></div>
+
+      <div class="dock">
+        <div class="pill" title="Tela inicial" onclick="goHome()"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const config = {
+      clima: {
+        cidade: "Porto Real do Colégio",
+        data: "segunda-feira, 30 de nov.",
+        condicao: "Parcialmente nublado",
+        temp: "29°",
+        maxMin: "Máx: 32° / Mín: 24°"
+      },
+      senhaNota: "SEGREDO",
+      codigoCalculadora: "1998",
+      mensagemCalculadora: "Código secreto ativado! A senha da nota protegida é: SEGREDO",
+
+      // 1. MENSAGENS
+      mensagens: [
+        {
+          id: "m1",
+          contato: "Desconhecido",
+          hora: "12:54",
+          msgs: [
+            { tipo: "in", txt: "Se precisar lembrar a senha da nota, digita 1998 na calculadora.", h: "12:52" },
+            { tipo: "out", txt: "Certo, anotei aqui.", h: "12:54" }
+          ]
+        }
+      ],
+
+      // 2. TELEFONE (separado)
+      telefone: [
+        { contato: "Número Privado", tipo: "Chamada recebida", horario: "12:35", duracao: "00:42" },
+        { contato: "Central de Apoio", tipo: "Chamada efetuada", horario: "11:20", duracao: "01:15" }
+      ],
+
+      // 3. E-MAIL (separado)
+      email: [
+        {
+          de: "remetente@caso.local",
+          assunto: "Atualização do caso",
+          horario: "12:44",
+          corpo: "Há um arquivo chamado pista_02.txt na pasta Arquivos e uma foto oculta na Galeria.cadeia"
+        },
+        {
+          de: "arquivo.oculto@caso.local",
+          assunto: "Novo registro interceptado",
+          horario: "13:10",
+          corpo: "A segunda parte da senha está escondida na última faixa do app Música."
+        }
+      ],
+      
+
+      // 4. ARQUIVOS (separado)
+      arquivos: [
+        { nome: "pista_02.txt", tamanho: "2 KB", data: "30/11 12:40", detalhe: "Conteúdo: Confira o ponto marcado no mapa." },
+        { nome: "log_dispositivo.log", tamanho: "14 KB", data: "30/11 11:05", detalhe: "Conteúdo: Sessão iniciada às 11:00." }
+      ],
+
+      // 5. GALERIA
+      fotos: [
+        {
+          id: "p1",
+          nome: "Registro 01",
+          hora: "11:10",
+          bg: "linear-gradient(135deg, #2563eb, #1e1b4b)",
+          trancada: false,
+          info: "Imagem registrada no período da manhã."
+        },
+        {
+          id: "p2",
+          nome: "Foto Oculta",
+          hora: "12:42",
+          bg: "linear-gradient(135deg, #be185d, #4c1d95)",
+          trancada: true,
+          info: "Desbloqueada! Próxima pista: procure no envelope ou no mapa."
+        }
+      ],
+
+      // 6. AI CHAT
+      aiChat: [
+        { pergunta: "Qual a senha da nota?", resposta: "Procure nas mensagens recentes ou teste o código na calculadora." },
+        { pergunta: "Onde está a próxima pista?", resposta: "Verifique a nota confidencial após desbloquear o cofre." }
+      ],
+
+      // 7. CONFIGURAÇÕES
+      configuracoes: [
+        { titulo: "Modelo do Aparelho", valor: "Evidência Mobile X1" },
+        { titulo: "Criptografia", valor: "Ativa em Anotações e Galeria" },
+        { titulo: "Rede", valor: "4G Ativo • Modo Avião Desligado" }
+      ],
+
+      // 8. ANOTAÇÕES & COFRE
+      notasAbertas: [
+        { titulo: "Lembrete", texto: "Não esquecer de conferir a nota confidencial." }
+      ],
+      notaSecreta: {
+        titulo: "Anotação Confidencial",
+        texto: "Acesso liberado! Palavra final do caso: ESTRELA."
+      },
+
+      // 9. CRYPTO
+      crypto: [
+        { ativo: "BTC", carteira: "0x7F...9A", saldo: "0.0042 BTC", obs: "Última movimentação registrada hoje." }
+      ],
+
+      // 10. MÚSICA
+      musica: [
+        { faixa: "Midnight Signal", artista: "Arquivo de Áudio", duracao: "02:14" }
+      ]
+    };
+
+    const STORAGE_KEY = "evidencia_celular_completo_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      view: "home",
+      chatId: null,
+      unlockedNote: false,
+      unlockedPhotos: [],
+      calcExpr: "",
+      calcHint: ""
+    };
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { view: "home", chatId: null, unlockedNote: false, unlockedPhotos: [], calcExpr: "", calcHint: "" };
+      render();
+    }
+
+    function goHome() {
+      state.view = "home";
+      state.chatId = null;
+      render();
+    }
+
+    function openApp(app) {
+      state.view = app;
+      state.chatId = null;
+      render();
+    }
+
+    function openChat(id) {
+      state.view = "chat";
+      state.chatId = id;
+      render();
+    }
+
+    function checkNotePassword() {
+      const inp = document.getElementById("note-pass");
+      if (!inp) return;
+      if (inp.value.trim().toUpperCase() === config.senhaNota.toUpperCase()) {
+        state.unlockedNote = true;
+        save();
+        render();
+      } else {
+        alert("Senha incorreta.");
+      }
+    }
+
+    function clickPhoto(id) {
+      const f = config.fotos.find(x => x.id === id);
+      if (!f) return;
+      if (f.trancada && !state.unlockedNote) {
+        alert("Foto bloqueada! Desbloqueie a Anotação Confidencial primeiro.");
+        return;
+      }
+      if (!state.unlockedPhotos.includes(id)) {
+        state.unlockedPhotos.push(id);
+        save();
+      }
+      render();
+    }
+
+    function pressCalc(key) {
+      state.calcHint = "";
+      if (key === "C") {
+        state.calcExpr = "";
+      } else if (key === "=") {
+        if (state.calcExpr === config.codigoCalculadora) {
+          state.calcHint = config.mensagemCalculadora;
+        } else {
+          try {
+            const safe = state.calcExpr.replace(/[^0-9+\-*/.]/g, "");
+            state.calcExpr = safe ? String(Function(`return (${safe})`)()) : "";
+          } catch (_) {
+            state.calcExpr = "Erro";
+          }
+        }
+      } else {
+        state.calcExpr += key;
+      }
+      save();
+      render();
+    }
+
+    function render() {
+      const el = document.getElementById("content");
+
+      if (state.view === "home") {
+        el.innerHTML = `
+          <div>
+            <div class="weather">
+              <div>
+                <div style="font-size:0.96rem;font-weight:700;">${config.clima.cidade}</div>
+                <div style="font-size:0.72rem;color:var(--muted);">${config.clima.data}</div>
+                <div style="font-size:0.76rem;margin-top:8px;">⛅ ${config.clima.condicao}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:2.1rem;line-height:1;">${config.clima.temp}</div>
+                <div style="font-size:0.68rem;color:var(--muted);margin-top:4px;">${config.clima.maxMin}</div>
+              </div>
+            </div>
+
+            <div class="grid-apps">
+              <button class="app-btn" onclick="openApp('mensagens')"><div class="icon-box c-green">💬</div><span class="label">Mensagens</span></button>
+              <button class="app-btn" onclick="openApp('telefone')"><div class="icon-box c-blue">📞</div><span class="label">Telefone</span></button>
+              <button class="app-btn" onclick="openApp('email')"><div class="icon-box c-indigo">✉️</div><span class="label">E-mail</span></button>
+              <button class="app-btn" onclick="openApp('arquivos')"><div class="icon-box c-sky">📁</div><span class="label">Arquivos</span></button>
+              <button class="app-btn" onclick="openApp('galeria')"><div class="icon-box c-pink">🖼️</div><span class="label">Galeria</span></button>
+              <button class="app-btn" onclick="openApp('ia')"><div class="icon-box c-dark">🤖</div><span class="label">AI Chat</span></button>
+              <button class="app-btn" onclick="openApp('config')"><div class="icon-box c-slate">⚙️</div><span class="label">Configurações</span></button>
+              <button class="app-btn" onclick="openApp('notas')"><div class="icon-box c-amber">📝</div><span class="label">Anotações</span></button>
+              <button class="app-btn" onclick="openApp('calc')"><div class="icon-box c-dark">🧮</div><span class="label">Calculadora</span></button>
+              <button class="app-btn" onclick="openApp('crypto')"><div class="icon-box c-orange">₿</div><span class="label">Crypto</span></button>
+              <button class="app-btn" onclick="openApp('musica')"><div class="icon-box c-orange">🎵</div><span class="label">Música</span></button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "mensagens") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>💬 Mensagens</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.mensagens.map(c => `
+              <div class="item clickable" onclick="openChat('${c.id}')">
+                <div style="display:flex;justify-content:space-between;font-weight:700;">
+                  <span>${c.contato}</span>
+                  <span style="opacity:0.65;font-size:0.72rem;">${c.hora}</span>
+                </div>
+                <div style="opacity:0.8;margin-top:4px;">${c.msgs[c.msgs.length - 1].txt}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "chat") {
+        const c = config.mensagens.find(x => x.id === state.chatId);
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>${c.contato}</h2><button class="back" onclick="openApp('mensagens')">Voltar</button></div>
+            <div class="bubble-wrap">
+              ${c.msgs.map(b => `
+                <div class="bubble ${b.tipo}">${b.txt}<small>${b.h}</small></div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "telefone") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>📞 Telefone</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.telefone.map(t => `
+              <div class="item">
+                <strong>${t.contato}</strong>
+                <div style="margin-top:3px;">${t.tipo} • Duração: ${t.duracao}</div>
+                <div class="meta">Horário: ${t.horario}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "email") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>✉️ E-mail</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.email.map(e => `
+              <div class="item">
+                <div class="meta" style="margin-top:0;">De: ${e.de} • ${e.horario}</div>
+                <strong style="display:block;margin:4px 0;">${e.assunto}</strong>
+                <div>${e.corpo}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "arquivos") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>📁 Arquivos</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.arquivos.map(a => `
+              <div class="item">
+                <strong>${a.nome}</strong>
+                <div style="margin-top:4px;">${a.detalhe}</div>
+                <div class="meta">${a.tamanho} • ${a.data}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "galeria") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>🖼️ Galeria</h2><button class="back" onclick="goHome()">Início</button></div>
+            <div class="photo-grid">
+              ${config.fotos.map(f => {
+                const borrada = f.trancada && !state.unlockedNote;
+                const aberta = state.unlockedPhotos.includes(f.id);
+                return `
+                  <div class="item clickable" style="padding:8px;" onclick="clickPhoto('${f.id}')">
+                    <div class="photo-box ${borrada ? "blur" : ""}" style="background:${f.bg};">${borrada ? "🔒 OCULTA" : f.nome}</div>
+                    <div style="font-size:0.74rem;margin-top:7px;">
+                      <strong>${f.nome}</strong> (${f.hora})
+                      ${aberta ? `<div style="color:var(--ok);margin-top:4px;">${f.info}</div>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "ia") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>🤖 AI Chat</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.aiChat.map(q => `
+              <div class="item">
+                <strong>Pergunta:</strong> ${q.pergunta}
+                <div style="margin-top:5px;color:#cbd5e1;"><strong>Resposta:</strong> ${q.resposta}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "config") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>⚙️ Configurações</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.configuracoes.map(s => `
+              <div class="item">
+                <strong>${s.titulo}</strong>
+                <div class="meta" style="font-size:0.8rem;color:#cbd5e1;">${s.valor}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "notas") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>📝 Anotações</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.notasAbertas.map(n => `
+              <div class="item"><strong>${n.titulo}</strong><div style="margin-top:4px;">${n.texto}</div></div>
+            `).join("")}
+            ${state.unlockedNote ? `
+              <div class="item" style="border-color:rgba(34,197,94,0.5);">
+                <strong style="color:var(--ok);">🔓 ${config.notaSecreta.titulo}</strong>
+                <div style="margin-top:6px;">${config.notaSecreta.texto}</div>
+              </div>
+            ` : `
+              <div class="item" style="border-color:rgba(245,158,11,0.45);">
+                <strong style="color:var(--warn);">🔒 ${config.notaSecreta.titulo}</strong>
+                <div style="font-size:0.75rem;opacity:0.8;margin-top:4px;">Digite a senha:</div>
+                <div style="display:flex;gap:6px;margin-top:8px;">
+                  <input id="note-pass" type="text" placeholder="Senha..." style="flex:1;background:#0a0d15;border:1px solid rgba(255,255,255,0.18);color:#fff;padding:7px 10px;border-radius:8px;font-size:0.8rem;" />
+                  <button onclick="checkNotePassword()" style="background:#7c3aed;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-weight:700;cursor:pointer;">Abrir</button>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "calc") {
+        const keys = ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"];
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>🧮 Calculadora</h2><button class="back" onclick="goHome()">Início</button></div>
+            <div class="calc-display">${state.calcExpr || "0"}</div>
+            ${state.calcHint ? `<div class="item" style="border-color:rgba(34,197,94,0.5);color:var(--ok);">${state.calcHint}</div>` : ""}
+            <div class="calc-keys">
+              ${keys.map(k => `<button class="c-key" onclick="pressCalc('${k}')">${k}</button>`).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "crypto") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>₿ Crypto</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.crypto.map(w => `
+              <div class="item">
+                <strong>${w.ativo} • ${w.carteira}</strong>
+                <div style="margin-top:4px;">Saldo: ${w.saldo}</div>
+                <div class="meta">${w.obs}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "musica") {
+        el.innerHTML = `
+          <div class="app-view">
+            <div class="app-head"><h2>🎵 Música</h2><button class="back" onclick="goHome()">Início</button></div>
+            ${config.musica.map(m => `
+              <div class="item">
+                <strong>${m.faixa}</strong>
+                <div style="margin-top:4px;">${m.artista} • ${m.duracao}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
